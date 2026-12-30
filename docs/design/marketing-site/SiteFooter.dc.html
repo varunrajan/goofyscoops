@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GoofyScoops · Site footer</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/goofyscoops/colors_and_type.css">
+<script src="ds/goofyscoops/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<footer style="width: 100%; background: #3D3D3D; color: #FCF6EC; font-family: 'Geist', 'Plus Jakarta Sans', Arial, sans-serif; border-radius: clamp(32px, 5vw, 56px) clamp(32px, 5vw, 56px) 0 0">
+<div style="max-width: 1120px; margin: 0 auto; padding: clamp(36px, 6vw, 56px) clamp(20px, 5vw, 40px) 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px; flex: 1 1 260px">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="width: 44px; height: 44px; border-radius: 9999px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; overflow: hidden; flex: none"><img src="ds/goofyscoops/assets/dog-avatar.png" alt="" style="width: 36px; height: 36px; object-fit: contain"></span>
+<span style="font-size: 1.25rem; font-weight: 800; letter-spacing: -0.03em">GoofyScoops</span>
+</div>
+<p style="margin: 0; font-size: 0.9375rem; line-height: 1.5">The shared dog-care tracker for your household. Free to use.</p>
+</div>
+<nav aria-label="Footer" style="flex: 0 1 auto">
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 8px">
+<li><a href="{{aboutHref}}" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 12px; color: #FCF6EC; font-size: 1rem; font-weight: 600; text-decoration: underline; text-underline-offset: 4px">About</a></li>
+<li><a href="{{privacyHref}}" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 12px; color: #FCF6EC; font-size: 1rem; font-weight: 600; text-decoration: underline; text-underline-offset: 4px">Privacy</a></li>
+<li><a href="{{supportHref}}" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 12px; color: #FCF6EC; font-size: 1rem; font-weight: 600; text-decoration: underline; text-underline-offset: 4px">Support</a></li>
+<li><a href="https://app.goofyscoops.com/login" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 12px; color: #FCF6EC; font-size: 1rem; font-weight: 600; text-decoration: underline; text-underline-offset: 4px">Sign in</a></li>
+</ul>
+</nav>
+</div>
+<div style="max-width: 1120px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 40px) 32px; box-sizing: border-box">
+<p style="margin: 0; padding-top: 20px; border-top: 1px solid rgba(252,246,236,0.25); font-size: 0.875rem">© 2026 GoofyScoops</p>
+</div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"linkSuffix":{"editor":null,"default":""},"$preview":{"width":1280,"height":260}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.props.linkSuffix ?? '';
+    return { aboutHref: 'About' + s + '.dc.html', privacyHref: 'Privacy' + s + '.dc.html', supportHref: 'Support' + s + '.dc.html' };
+  }
+}
+</script>
+</body>
+</html>

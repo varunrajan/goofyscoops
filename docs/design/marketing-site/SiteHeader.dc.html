@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GoofyScoops · Site header</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/goofyscoops/colors_and_type.css">
+<script src="ds/goofyscoops/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<header style="width: 100%; background: rgba(245,214,192,0.94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(61,61,61,0.12); color: #3D3D3D; font-family: 'Geist', 'Plus Jakarta Sans', Arial, sans-serif">
+<div style="max-width: 1120px; margin: 0 auto; padding: 8px {{sidePad}}; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: {{barH}}">
+<a href="{{homeHref}}" aria-label="GoofyScoops home" style="display: inline-flex; align-items: center; gap: {{logoGap}}; min-height: 48px; min-width: 0; color: #3D3D3D; text-decoration: none">
+<span style="width: {{avatar}}; height: {{avatar}}; border-radius: 9999px; background: #FFFFFF; border: 1px solid #E8DCC8; display: flex; align-items: center; justify-content: center; overflow: hidden; flex: none; box-sizing: border-box"><img src="ds/goofyscoops/assets/dog-avatar.png" alt="" style="width: 84%; height: 84%; object-fit: contain"></span>
+<span style="font-size: {{wordmark}}; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap">GoofyScoops</span>
+</a>
+<nav aria-label="Main" style="display: flex; align-items: center; gap: {{navGap}}; flex: none">
+<a href="{{aboutHref}}" aria-current="{{aboutCurrent}}" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 {{linkPad}}; color: #3D3D3D; font-size: 1rem; font-weight: {{aboutWeight}}; text-decoration: {{aboutDecoration}}; text-underline-offset: 6px; text-decoration-thickness: 2px; white-space: nowrap">About</a>
+<sc-if value="{{signedOut}}" hint-placeholder-val="{{ true }}">
+<a href="https://app.goofyscoops.com/login" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 {{pillPad}}; border: 2px solid #3D3D3D; border-radius: 9999px; color: #3D3D3D; font-size: {{pillFont}}; font-weight: 700; text-decoration: none; box-sizing: border-box; white-space: nowrap">Sign in</a>
+</sc-if>
+<sc-if value="{{signedIn}}" hint-placeholder-val="{{ false }}">
+<a href="https://app.goofyscoops.com/" aria-label="Open GoofyScoops" style="display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 {{pillPad}}; border: 2px solid #3D3D3D; border-radius: 9999px; background: #FFD166; color: #3D3D3D; font-size: {{pillFont}}; font-weight: 800; text-decoration: none; box-sizing: border-box; white-space: nowrap">Open<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3D3D3D" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
+</sc-if>
+</nav>
+</div>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"signedIn":{"editor":"boolean","default":false},"mobile":{"editor":"boolean","default":false},"current":{"editor":"enum","options":["none","about"],"default":"none"},"linkSuffix":{"editor":null,"default":""},"$preview":{"width":1280,"height":80}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.props.linkSuffix ?? '';
+    const signedIn = !!this.props.signedIn;
+    const m = !!this.props.mobile;
+    const onAbout = (this.props.current ?? 'none') === 'about';
+    return {
+      homeHref: s ? 'LandingMobile.dc.html' : 'Main.dc.html',
+      aboutHref: 'About' + s + '.dc.html',
+      aboutCurrent: onAbout ? 'page' : 'false',
+      aboutWeight: onAbout ? 800 : 600,
+      aboutDecoration: onAbout ? 'underline' : 'none',
+      signedIn,
+      signedOut: !signedIn,
+      sidePad: m ? '20px' : 'clamp(20px, 5vw, 40px)',
+      barH: m ? '64px' : 'clamp(64px, 3vw + 52px, 72px)',
+      avatar: m ? '40px' : 'clamp(40px, 2vw + 33px, 44px)',
+      logoGap: m ? '6px' : 'clamp(6px, 1vw, 10px)',
+      wordmark: m ? '1.0625rem' : 'clamp(1.0625rem, 0.95rem + 0.6vw, 1.375rem)',
+      navGap: m ? '4px' : 'clamp(4px, 1vw, 12px)',
+      linkPad: m ? '8px' : 'clamp(8px, 1.2vw, 14px)',
+      pillPad: m ? '14px' : 'clamp(14px, 1.6vw, 20px)',
+      pillFont: m ? '0.9375rem' : 'clamp(0.9375rem, 0.9rem + 0.2vw, 1rem)'
+    };
+  }
+}
+</script>
+</body>
+</html>
